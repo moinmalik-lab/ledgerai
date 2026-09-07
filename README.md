@@ -77,5 +77,13 @@ python trading/scripts/demo_backtest.py     # offline demo, no keys needed
 python -m ledgerai_trader check             # validate config and connectivity
 ```
 
-See [`trading/README.md`](trading/README.md) for the full documentation, the
-risk limits table, and the known limits before any live use.
+See [`trading/README.md`](trading/README.md) for the full documentation and the
+risk limits table, and [`trading/INTEGRATION.md`](trading/INTEGRATION.md) for the
+staged path to connecting it to Binance — and the known gaps to read before
+arming anything.
+
+To lift the package out into its own repository:
+
+```bash
+./trading/scripts/make_standalone_repo.sh ~/code/ledgerai-trader
+```
