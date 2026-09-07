@@ -59,3 +59,23 @@ After processing a statement, click "Export .QBO File"
 
 - QuickBooks Online: Banking → Upload transactions → select .qbo file
 - QuickBooks Desktop: File → Utilities → Import → Web Connect Files → select .qbo file
+
+---
+
+# Trading system (`trading/`)
+
+This repository also contains **LedgerAI Trader**, a separate, self-contained
+Python package: a risk-first foundation for algorithmic crypto trading on CCXT
+venues. It shares no code or runtime with the statement processor above.
+
+It defaults to paper trading, hard-codes position-sizing and drawdown ceilings
+that configuration cannot loosen, and journals every decision — including the
+ones to do nothing — as structured JSON.
+
+```bash
+python trading/scripts/demo_backtest.py     # offline demo, no keys needed
+python -m ledgerai_trader check             # validate config and connectivity
+```
+
+See [`trading/README.md`](trading/README.md) for the full documentation, the
+risk limits table, and the known limits before any live use.

@@ -2,3 +2,14 @@ node_modules/
 ledgerai.db
 .env
 dist/
+
+# --- trading system ---
+trading/.env
+trading/config/config.yaml
+trading/journal/
+trading/state/
+trading/data/
+.venv-trading/
+__pycache__/
+*.pyc
+.pytest_cache/

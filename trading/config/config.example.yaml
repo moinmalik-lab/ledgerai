@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+# LedgerAI Trader configuration.
+#
+#   cp trading/config/config.example.yaml trading/config/config.yaml
+#
+# This file is safe to commit: it contains NO credentials. API keys live in
+# trading/.env only, and the loader raises if it finds api_key/api_secret here.
+#
+# Every risk value below is bounded in code by the ABS_* ceilings in
+# ledgerai_trader/risk.py. You can tighten anything; you cannot loosen past the
+# ceiling -- an out-of-range value fails to load rather than trading.
+# ---------------------------------------------------------------------------
+
+# backtest | paper | live.  Anything but "live" cannot touch real funds.
+mode: paper
+
+exchange:
+  exchange_id: binance          # any CCXT venue with a testnet
+  market_type: spot
+  quote_currency: USDT
+  timeout_ms: 20000
+  max_retries: 4                # exponential backoff with jitter
+  retry_base_delay_s: 1.0
+  retry_max_delay_s: 30.0
+  enable_rate_limit: true       # client-side throttling. Leave this on.
+  max_data_staleness_s: 120.0   # refuse to trade on data older than this
+
+strategy:
+  name: multi_factor_trend
+  symbols:
+    - BTC/USDT
+    - ETH/USDT
+  entry_timeframe: 1h           # signals are generated here
+  confirm_timeframe: 4h         # and must agree with the trend here
+  lookback_candles: 400
+
+  ema_fast: 21
+  ema_slow: 55
+  rsi_period: 14
+  rsi_min_entry: 45.0           # momentum band: not stalling ...
+  rsi_max_entry: 72.0           # ... and not already extended
+  atr_period: 14
+  atr_stop_multiple: 2.0        # stop distance = 2 x ATR
+  target_reward_risk: 2.0       # target = 2 x the stop distance
+  min_atr_pct: 0.3              # skip dead markets
+  max_atr_pct: 12.0             # skip disorderly ones
+  volume_ma_period: 20
+  volume_multiple: 1.1          # entry bar must clear its average volume
+  breakout_lookback: 20
+  min_score: 0.70               # weighted factor score needed to proceed
+  allow_shorts: false           # spot accounts cannot short
+
+risk:
+  # --- per trade ---
+  max_risk_per_trade_pct: 1.0   # hard ceiling 2.0
+  max_position_notional_pct: 20.0
+  max_leverage: 1.0             # hard ceiling 1.0 -- spot only
+
+  # --- portfolio ---
+  max_portfolio_risk_pct: 4.0   # total open risk if every stop hits at once
+  max_open_positions: 3
+  allow_multiple_positions_per_symbol: false
+
+  # --- circuit breakers ---
+  max_daily_drawdown_pct: 5.0   # halt for the UTC day. Hard ceiling 5.0
+  max_total_drawdown_pct: 15.0  # halt until a human resets. Hard ceiling 20.0
+  max_trades_per_day: 8         # overtrading guard
+  max_consecutive_losses: 4
+  consecutive_loss_cooldown_hours: 12.0
+  min_equity_floor: 0.0         # stop outright below this equity (0 = off)
+
+  # --- signal geometry ---
+  min_stop_distance_pct: 0.15   # tighter than this and costs dominate
+  max_stop_distance_pct: 15.0
+  min_reward_risk: 1.5
+  require_take_profit: true
+  max_signal_age_s: 300.0
+
+  # --- cost assumptions used when sizing ---
+  fee_rate: 0.001               # per side, as a fraction (0.1%)
+  slippage_buffer_bps: 5.0      # assumed adverse fill, added to modelled risk
+  free_balance_buffer_pct: 2.0  # keep some powder dry
+
+execution:
+  order_type: market
+  max_slippage_bps: 30.0        # alert if a fill is worse than this
+  assumed_slippage_bps: 5.0     # used for sizing and in backtests
+  poll_fill_timeout_s: 20.0
+
+journal:
+  directory: trading/journal
+  write_trade_csv: true
+  echo_to_stdout: true
+
+state_path: trading/state/risk_state.json
