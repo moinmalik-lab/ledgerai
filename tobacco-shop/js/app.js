@@ -584,7 +584,7 @@
       try { fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...order, pay: ({ easypaisa: "Easypaisa", jazzcash: "JazzCash", bank: "Bank transfer" }[order.pay] || order.pay) + " (advance)" }) }); } catch { /* ignore */ }
     }
     cart = []; saveCart();
-    window.open(url, "_blank");
+    try { window.open(url, "_blank"); } catch { /* popup blocked */ }
     location.hash = "#/success/" + id;
   }
   function cityLabel(v) {
