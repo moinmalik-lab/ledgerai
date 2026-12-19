@@ -50,8 +50,8 @@ p { margin: 0 0 1em; }
 .small { font-size: .85rem; }
 .gold { color: var(--gold-2); }
 .link { background: none; border: 0; color: var(--gold-2); padding: 0; font-weight: 600; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: #000; padding: 8px 14px; border-radius: 8px; z-index: 999; }
-.skip:focus { left: 8px; }
+.skip { position: absolute; inset-inline-start: 8px; top: -100px; background: var(--gold); color: #000; padding: 8px 14px; border-radius: 8px; z-index: 999; }
+.skip:focus { top: 8px; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -508,4 +508,69 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   Language switch + Urdu (right-to-left) support
+   ========================================================== */
+.serif { font-family: var(--serif); }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.lang-btn {
+  height: 44px; min-width: 64px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(224, 172, 79, .45);
+  background: rgba(224, 172, 79, .08); color: var(--gold-2); font-weight: 700; font-size: 1rem; line-height: 1;
+  transition: background .2s, border-color .2s;
+}
+.lang-btn:hover { background: rgba(224, 172, 79, .18); border-color: var(--gold); }
+.lang-btn:lang(ur) { font-family: "Noto Nastaliq Urdu", var(--sans); font-size: 1.05rem; padding-bottom: 6px; }
+.lang-btn:lang(en) { font-family: var(--sans); letter-spacing: .06em; }
+.agegate__card { position: relative; }
+.agegate__lang { position: absolute; top: 16px; inset-inline-end: 16px; height: 38px; min-width: 56px; }
+
+/* Direction-aware positions (work for both English and Urdu) */
+.badge { left: auto; inset-inline-start: 12px; }
+.badge--oos { inset-inline-start: auto; inset-inline-end: 12px; }
+.step::before { right: auto; inset-inline-end: 20px; }
+.visit__caption { left: auto; inset-inline-start: 22px; }
+.line__right { text-align: end; }
+.faq summary { padding: 18px 0; padding-inline-end: 40px; }
+.faq summary::after { right: auto; inset-inline-end: 6px; }
+.drawer { right: auto; inset-inline-end: 0; border-left: 0; border-inline-start: 1px solid var(--line); }
+[dir="rtl"] .drawer { transform: translateX(-100%); }
+[dir="rtl"] .drawer.open { transform: none; }
+
+/* Urdu typography: Nastaliq for Urdu letters, Inter / Playfair keep English words & numbers */
+html[lang="ur"] body { font-family: "Inter", "Noto Nastaliq Urdu", system-ui, sans-serif; line-height: 2.1; }
+html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3, html[lang="ur"] h4,
+html[lang="ur"] .serif, html[lang="ur"] .logo__text small, html[lang="ur"] .visit__caption b {
+  font-family: "Playfair Display", "Noto Nastaliq Urdu", Georgia, serif; line-height: 1.9; font-weight: 700;
+}
+html[lang="ur"] * { letter-spacing: 0 !important; }
+html[lang="ur"] .hero h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); margin: 18px 0 10px; }
+html[lang="ur"] .hero h1 em { font-style: normal; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--gold-2); white-space: nowrap; }
+html[lang="ur"] .hero__lead { font-size: 1.12rem; line-height: 2.2; max-width: 40ch; }
+html[lang="ur"] .section__head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+html[lang="ur"] .page-head h1, html[lang="ur"] .pd h1 { line-height: 1.8; }
+html[lang="ur"] .btn { line-height: 1.6; padding: .55em 1.4em .75em; }
+html[lang="ur"] .btn--sm { padding: .35em 1em .55em; }
+html[lang="ur"] .eyebrow, html[lang="ur"] .tag, html[lang="ur"] .badge, html[lang="ur"] .status { line-height: 1.8; padding-top: .15em; padding-bottom: .35em; }
+html[lang="ur"] .kicker { font-size: .9rem; }
+html[lang="ur"] .announce { line-height: 2; padding: .35em 1em .5em; }
+html[lang="ur"] .nav a { font-size: 1rem; padding: .3em .95em .55em; }
+html[lang="ur"] .logo__text small { font-size: .85rem; margin-top: 0; color: var(--gold); font-weight: 600; }
+html[lang="ur"] .trust b { font-weight: 700; }
+html[lang="ur"] .cat h3 { font-size: 1.02rem; }
+html[lang="ur"] .cat p, html[lang="ur"] .fact span { line-height: 1.9; }
+html[lang="ur"] .faq summary { font-size: 1.08rem; line-height: 2; }
+html[lang="ur"] .field label, html[lang="ur"] .radio-card small, html[lang="ur"] .check { line-height: 2; }
+html[lang="ur"] .field input, html[lang="ur"] .field textarea, html[lang="ur"] .field select { line-height: 1.9; padding-top: 10px; padding-bottom: 12px; }
+html[lang="ur"] .tabbar a { font-size: .74rem; line-height: 1.6; gap: 0; }
+html[lang="ur"] .toast { line-height: 2; padding: 8px 20px 12px; }
+html[lang="ur"] .warning { line-height: 2.1; }
+html[lang="ur"] .footer h4 { font-size: .95rem; }
+html[lang="ur"] .price s { margin-left: 0; margin-inline-start: 6px; }
+@media (max-width: 560px) {
+  html[lang="ur"] .hero h1 { font-size: 2.05rem; }
+  .lang-btn { min-width: 54px; padding: 0 10px; height: 40px; }
+  .header__actions { gap: 6px; }
+  .icon-btn { width: 40px; height: 40px; }
 }

@@ -18,8 +18,10 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Language (English / اردو) — loaded first so the page opens in the right direction -->
+  <script src="js/i18n.js"></script>
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
@@ -34,22 +36,23 @@
         <span class="logo__mark" aria-hidden="true">
           <svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c46d"/><stop offset="1" stop-color="#b9792a"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M11 25h15" stroke="#1a120c" stroke-width="4" stroke-linecap="round"/><path d="M27.5 25h2" stroke="#ff6a2b" stroke-width="4" stroke-linecap="round"/><path d="M26 19c0-3 3-3 3-6s-2-3-2-5" fill="none" stroke="#1a120c" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
         </span>
-        <span class="logo__text"><b data-shop="name">The Tobacco Shop</b><small>Abbottabad</small></span>
+        <span class="logo__text"><b>The Tobacco Shop</b><small data-city>Abbottabad</small></span>
       </a>
 
       <nav class="nav" aria-label="Main">
-        <a href="#/" data-nav="home">Home</a>
-        <a href="#/shop" data-nav="shop">Shop</a>
-        <a href="#/delivery" data-nav="delivery">Delivery</a>
-        <a href="#/orders" data-nav="orders">My Orders</a>
-        <a href="#/contact" data-nav="contact">Contact</a>
+        <a href="#/" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="#/shop" data-nav="shop" data-i18n="nav.shop">Shop</a>
+        <a href="#/delivery" data-nav="delivery" data-i18n="nav.delivery">Delivery</a>
+        <a href="#/orders" data-nav="orders" data-i18n="nav.orders">My Orders</a>
+        <a href="#/contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header__actions">
-        <button class="icon-btn" id="searchBtn" aria-label="Search products">
+        <button class="lang-btn" data-lang="ur" lang="ur" aria-label="اردو میں دیکھیں">اردو</button>
+        <button class="icon-btn" id="searchBtn" aria-label="Search products" data-i18n-aria="search.label">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
-        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart" data-i18n-aria="cart.open">
           <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
           <span class="cart-count" id="cartCount" hidden>0</span>
         </button>
@@ -61,8 +64,8 @@
       <div class="container">
         <form id="searchForm" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="searchInput" type="search" placeholder="Search Marlboro, XROS, RAW, Zippo…" autocomplete="off" aria-label="Search">
-          <button type="button" class="link" id="searchClose">Close</button>
+          <input id="searchInput" type="search" placeholder="Search Marlboro, XROS, RAW, Zippo…" data-i18n-ph="search.placeholder" autocomplete="off" aria-label="Search" data-i18n-aria="search.label">
+          <button type="button" class="link" id="searchClose" data-i18n="search.close">Close</button>
         </form>
       </div>
     </div>
@@ -74,43 +77,43 @@
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <a href="#/" class="logo logo--footer"><span class="logo__text"><b data-shop="name">The Tobacco Shop</b><small>Abbottabad</small></span></a>
+        <a href="#/" class="logo logo--footer"><span class="logo__text"><b>The Tobacco Shop</b><small data-city>Abbottabad</small></span></a>
         <p class="muted" id="footerAbout"></p>
         <div class="socials" id="socials"></div>
       </div>
       <div>
-        <h4>Shop</h4>
+        <h4 data-i18n="footer.shop">Shop</h4>
         <ul class="footer__links" id="footerCats"></ul>
       </div>
       <div>
-        <h4>Help</h4>
+        <h4 data-i18n="footer.help">Help</h4>
         <ul class="footer__links">
-          <li><a href="#/delivery">Delivery areas & charges</a></li>
-          <li><a href="#/orders">Track my orders</a></li>
-          <li><a href="#/faq">FAQs</a></li>
-          <li><a href="#/contact">Contact us</a></li>
+          <li><a href="#/delivery" data-i18n="footer.deliveryLink">Delivery areas & charges</a></li>
+          <li><a href="#/orders" data-i18n="footer.track">Track my orders</a></li>
+          <li><a href="#/faq" data-i18n="footer.faq">FAQs</a></li>
+          <li><a href="#/contact" data-i18n="footer.contact">Contact us</a></li>
         </ul>
       </div>
       <div>
-        <h4>Visit us</h4>
+        <h4 data-i18n="footer.visit">Visit us</h4>
         <p class="muted" data-shop="address"></p>
         <p class="muted" data-shop="hours"></p>
-        <p><a data-shop-link="phone" class="gold"></a></p>
+        <p><a data-shop-link="phone" class="gold ltr"></a></p>
       </div>
     </div>
     <div class="container footer__legal">
-      <p class="warning"><strong>Warning:</strong> Smoking and vaping are injurious to health. Nicotine is an addictive chemical. Products are sold only to adults aged <span data-shop="minAge">18</span> or over — valid CNIC may be checked on delivery.</p>
-      <p class="muted small">© <span id="year"></span> <span data-shop="name">The Tobacco Shop</span>, Abbottabad. All rights reserved.</p>
+      <p class="warning" data-i18n-html="footer.warning"></p>
+      <p class="muted small">© <span id="year"></span> <span data-shop="name">The Tobacco Shop</span> · <span data-city>Abbottabad</span> · <span data-i18n="footer.rights">All rights reserved.</span></p>
     </div>
   </footer>
 
   <!-- Mobile app tab bar -->
   <nav class="tabbar" aria-label="App">
-    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-    <a href="#/shop" data-nav="shop"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Shop</span></a>
-    <a href="#/cart" data-nav="cart" class="tabbar__cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span>Cart</span><i class="tab-count" id="tabCount" hidden>0</i></a>
-    <a href="#/orders" data-nav="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Orders</span></a>
-    <a href="#/contact" data-nav="contact"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg><span>Contact</span></a>
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="nav.home">Home</span></a>
+    <a href="#/shop" data-nav="shop"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span data-i18n="nav.shop">Shop</span></a>
+    <a href="#/cart" data-nav="cart" class="tabbar__cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span data-i18n="tab.cart">Cart</span><i class="tab-count" id="tabCount" hidden>0</i></a>
+    <a href="#/orders" data-nav="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span data-i18n="tab.orders">Orders</span></a>
+    <a href="#/contact" data-nav="contact"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg><span data-i18n="nav.contact">Contact</span></a>
   </nav>
 
   <!-- Floating WhatsApp -->
@@ -122,8 +125,8 @@
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
     <div class="drawer__head">
-      <h3>Your Cart</h3>
-      <button class="icon-btn" id="drawerClose" aria-label="Close cart"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h3 data-i18n="cart.title">Your Cart</h3>
+      <button class="icon-btn" id="drawerClose" aria-label="Close cart" data-i18n-aria="cart.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="drawer__body" id="drawerBody"></div>
     <div class="drawer__foot" id="drawerFoot"></div>
@@ -132,14 +135,15 @@
   <!-- Age verification -->
   <div class="agegate" id="agegate" hidden role="dialog" aria-modal="true" aria-labelledby="ageTitle">
     <div class="agegate__card">
-      <div class="agegate__badge"><span data-shop="minAge">18</span>+</div>
-      <h2 id="ageTitle">Are you <span data-shop="minAge">18</span> or older?</h2>
-      <p class="muted">This website sells tobacco and nicotine products. You must be an adult to enter. By continuing you confirm you are of legal age.</p>
+      <button class="lang-btn agegate__lang" data-lang="ur" lang="ur" aria-label="اردو میں دیکھیں">اردو</button>
+      <div class="agegate__badge" dir="ltr"><span><span data-shop="minAge">18</span>+</span></div>
+      <h2 id="ageTitle" data-i18n="age.title">Are you 18 or older?</h2>
+      <p class="muted" data-i18n="age.body"></p>
       <div class="agegate__btns">
-        <button class="btn btn--gold" id="ageYes">Yes, I'm <span data-shop="minAge">18</span>+</button>
-        <button class="btn btn--ghost" id="ageNo">No, take me back</button>
+        <button class="btn btn--gold" id="ageYes" data-i18n="age.yes">Yes, I'm 18+</button>
+        <button class="btn btn--ghost" id="ageNo" data-i18n="age.no">No, take me back</button>
       </div>
-      <p class="small muted">Smoking and vaping are injurious to health.</p>
+      <p class="small muted" data-i18n="age.note">Smoking and vaping are injurious to health.</p>
     </div>
   </div>
 

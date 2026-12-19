@@ -1,8 +1,8 @@
 /* Offline support for the installed app.
    Bump VERSION whenever you change files so phones get the update. */
-const VERSION = "ts-v1";
+const VERSION = "ts-v2";
 const ASSETS = [
-  "./", "index.html", "css/styles.css", "js/config.js", "js/products.js", "js/art.js", "js/app.js",
+  "./", "index.html", "css/styles.css", "js/i18n.js", "js/config.js", "js/products.js", "js/art.js", "js/app.js",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "images/shop-interior.jpg"
 ];
 

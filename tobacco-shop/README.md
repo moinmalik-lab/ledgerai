@@ -7,7 +7,9 @@ The order arrives on the shop's **WhatsApp (0336 3671775)** with every detail fi
 The same site is also an **installable mobile app** (a "Progressive Web App") on Android and iPhone.
 It has its own icon, opens full screen, has a bottom tab bar, and keeps working on a weak connection.
 
-![Desktop](screenshots/desktop.jpg)
+| English | اردو |
+|---|---|
+| ![English](screenshots/landing-en-desktop.jpg) | ![Urdu](screenshots/landing-ur-desktop.jpg) |
 
 ---
 
@@ -21,6 +23,7 @@ It has its own icon, opens full screen, has a bottom tab bar, and keeps working 
 | Checkout | Name, mobile (validated for Pakistani numbers), area, address, notes, COD / Easypaisa / JazzCash / Bank, 18+ confirmation |
 | Orders | Sent to your WhatsApp with an order number; customer sees "My Orders" with "Order again" and "Track" |
 | Delivery | Abbottabad live now (Rs 150, free over Rs 3,000). Nationwide shipping is built in and can be switched on in one line |
+| English & Urdu | Full Urdu version (right-to-left layout, Nastaliq font). Customers switch with the **اردو / EN** button in the header or on the age check, and the site remembers their choice. WhatsApp orders arrive in the customer's language. Link straight to Urdu with `?lang=ur` |
 | Compliance | 18+ age gate on first visit, age checkbox at checkout, health warning in the footer |
 | Mobile app | Installable, offline support, app icon, home-screen shortcuts (Shop / Cart / Orders) |
 
@@ -56,7 +59,14 @@ Each product looks like this:
 - **Real photo:** put the photo in `images/` and add `image: "images/goldleaf.jpg"`. Square photos on a plain background look best.
 - **New product:** copy an existing line, then change the `id` (it must be unique) and the details.
 
-### 3. Shop photo
+### 3. Urdu text: `js/i18n.js`
+All website wording, in English (`en:`) and Urdu (`ur:`), is in this one file. Change the text between the quotes.
+- Urdu shop details (address, hours, delivery areas and city names) are the fields ending in `_ur` in `js/config.js`.
+- Urdu product descriptions are `desc_ur` in `js/products.js`, and Urdu category names are `name_ur`.
+- Product names and brands (Gold Leaf, XROS, Zippo…) stay in English in both versions, as customers know them.
+- When you add a product, add a `desc_ur` too. If you leave it out, the Urdu site shows the English description.
+
+### 4. Shop photo
 `images/shop-interior.jpg` is cropped from your Google Maps listing. Replace it with a sharper photo of your own, using the same file name.
 
 > After changing files on a live site, open `sw.js` and change `ts-v1` to `ts-v2` (then `ts-v3`, and so on). Installed apps then pick up the update.
@@ -134,6 +144,7 @@ Every order already arrives on WhatsApp. If you also want a spreadsheet of all o
 tobacco-shop/
 ├── index.html            Page layout (header, footer, cart, age check)
 ├── css/styles.css        Design (colours, fonts, layout)
+├── js/i18n.js            ← ALL WEBSITE TEXT (English + Urdu)
 ├── js/config.js          ← YOUR SHOP DETAILS
 ├── js/products.js        ← YOUR PRODUCTS & PRICES
 ├── js/art.js             Product illustrations (used until you add photos)
