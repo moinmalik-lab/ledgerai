@@ -574,3 +574,26 @@ html[lang="ur"] .price s { margin-left: 0; margin-inline-start: 6px; }
   .header__actions { gap: 6px; }
   .icon-btn { width: 40px; height: 40px; }
 }
+
+/* ---------- Advance payment ---------- */
+.pay-note { display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 14px 16px; border-radius: 14px; font-size: .92rem;
+  background: rgba(224, 172, 79, .08); border: 1px solid rgba(224, 172, 79, .35); color: #ecd9bd; }
+.pay-note svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: var(--gold-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.pay-note b { color: var(--gold-2); }
+.radio-card--pay { align-items: flex-start; }
+.radio-card--pay input { margin-top: 4px; }
+.radio-card--pay > div { flex: 1; min-width: 0; }
+.acct { margin: 8px 0 0; display: grid; gap: 4px; font-size: .88rem; }
+.acct div { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.acct dt { color: var(--muted); }
+.acct dd { margin: 0; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.copy { background: rgba(255, 255, 255, .06); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 10px; font-size: .75rem; color: var(--gold-2); }
+.copy:hover { border-color: var(--gold); }
+.paybox { text-align: start; margin: 26px 0 16px; border-color: rgba(37, 211, 102, .35); background: linear-gradient(180deg, rgba(37, 211, 102, .06), var(--card)); display: grid; gap: 12px; }
+.paybox h3 { margin: 0; font-size: 1.4rem; }
+.paybox__amt { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); }
+.paybox__amt .price { font-size: 1.5rem; }
+.paybox__method { padding: 12px 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); }
+.paybox__method small { display: block; color: var(--muted); margin-top: 4px; }
+.paybox p { margin: 0; }
+html[lang="ur"] .pay-note, html[lang="ur"] .acct, html[lang="ur"] .paybox p { line-height: 2; }

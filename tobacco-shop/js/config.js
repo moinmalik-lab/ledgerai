@@ -34,6 +34,16 @@ window.SHOP = {
 
   currency: "Rs",
 
+  /* ---------- PAYMENT (advance payment only — no cash on delivery) ----------
+     Add your account details so customers can pay straight away.
+     Leave a field empty ("") and the website will instead say
+     "Account details will be sent to you on WhatsApp". */
+  payment: {
+    easypaisa: { number: "", title: "" },          // e.g. number: "0336 3671775", title: "Your Name"
+    jazzcash:  { number: "", title: "" },
+    bank:      { name: "", title: "", account: "", iban: "" }   // e.g. name: "Meezan Bank"
+  },
+
   delivery: {
     // Local delivery inside Abbottabad
     local: {

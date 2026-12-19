@@ -29,6 +29,7 @@
     clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     bag: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
     chat: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg>',
+    wallet: '<svg viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7V6a2 2 0 0 1 2-2h10v3"/><circle cx="16" cy="13.5" r="1.3"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
@@ -83,8 +84,22 @@
   }
 
   /* ---------- Payment / status labels ---------- */
-  const payLabel = (k) => (k === "cod" || k === "online" ? t("pay." + k) : k);
-  const statusLabel = (s) => (s === "sent" || /^Sent/.test(s || "") ? t("status.sent") : s);
+  const PAY_METHODS = ["easypaisa", "jazzcash", "bank"];
+  const payLabel = (k) => (PAY_METHODS.includes(k) || k === "cod" ? t("pay." + k) : k === "online" ? "Easypaisa / JazzCash / Bank" : k);
+  const statusLabel = (s) => (s === "awaiting" ? t("status.awaiting") : s === "sent" || /^Sent/.test(s || "") ? t("status.sent") : s);
+  // Account details for a payment method, from config.js (empty fields are skipped)
+  function payRows(k) {
+    const a = (S.payment || {})[k] || {};
+    const rows = k === "bank"
+      ? [["pay.bankName", a.name], ["pay.title", a.title], ["pay.number", a.account], ["pay.iban", a.iban]]
+      : [["pay.number", a.number], ["pay.title", a.title]];
+    return rows.filter(([, v]) => v);
+  }
+  function payDetailsHTML(k) {
+    const rows = payRows(k);
+    if (!rows.some(([lbl]) => lbl === "pay.number" || lbl === "pay.iban")) return `<small>${t("pay.later")}</small>`;
+    return `<dl class="acct">${rows.map(([lbl, v]) => `<div><dt>${t(lbl)}</dt><dd><span class="ltr">${esc(v)}</span>${lbl === "pay.number" || lbl === "pay.iban" ? ` <button type="button" class="copy" data-copy="${esc(v)}">${t("copy")}</button>` : ""}</dd></div>`).join("")}</dl>`;
+  }
 
   /* ---------- Toast ---------- */
   let toastT;
@@ -199,7 +214,7 @@
           </div>
           <div class="trust">
             <div>${I.truck}<span><b>${t("trust.1a")}</b>${t("trust.1b")}</span></div>
-            <div>${I.cash}<span><b>${t("trust.2a")}</b>${t("trust.2b")}</span></div>
+            <div>${I.wallet}<span><b>${t("trust.2a")}</b>${t("trust.2b")}</span></div>
             <div>${I.shield}<span><b>${t("trust.3a")}</b>${t("trust.3b")}</span></div>
           </div>
         </div>
@@ -242,9 +257,9 @@
         <div class="section__head reveal"><div><span class="kicker">${t("how.kicker")}</span><h2>${t("how.title")}</h2><p>${t("how.text")}</p></div></div>
         <div class="steps reveal">
           <div class="step"><div class="step__icon">${I.bag}</div><h3>${t("how.1t")}</h3><p>${t("how.1p")}</p></div>
-          <div class="step"><div class="step__icon">${I.pin}</div><h3>${t("how.2t")}</h3><p>${t("how.2p", { city: c })}</p></div>
-          <div class="step"><div class="step__icon">${I.chat}</div><h3>${t("how.3t")}</h3><p>${t("how.3p")}</p></div>
-          <div class="step"><div class="step__icon">${I.cash}</div><h3>${t("how.4t")}</h3><p>${t("how.4p", { age: S.minAge })}</p></div>
+          <div class="step"><div class="step__icon">${I.chat}</div><h3>${t("how.2t")}</h3><p>${t("how.2p", { city: c })}</p></div>
+          <div class="step"><div class="step__icon">${I.wallet}</div><h3>${t("how.3t")}</h3><p>${t("how.3p")}</p></div>
+          <div class="step"><div class="step__icon">${I.truck}</div><h3>${t("how.4t")}</h3><p>${t("how.4p", { age: S.minAge })}</p></div>
         </div>
       </div>
     </section>
@@ -261,7 +276,7 @@
             <div class="facts">
               <div class="fact"><b>${money(loc.fee)}</b><span>${t("del.fee")}</span></div>
               <div class="fact"><b>${money(loc.freeAbove)}+</b><span>${t("del.free")}</span></div>
-              <div class="fact"><b>COD</b><span>${t("del.cod")}</span></div>
+              <div class="fact"><b>${t("del.prepaid")}</b><span>${t("del.prepaidText")}</span></div>
             </div>
           </div>
           <div class="panel panel--pk">
@@ -316,6 +331,7 @@
         <div class="section__head reveal" style="justify-content:center;text-align:center"><div><span class="kicker">${t("faq.kicker")}</span><h2>${t("faq.title")}</h2></div></div>
         <div class="faq reveal">
           <details><summary>${t("faq.q1")}</summary><p>${t("faq.a1")}</p></details>
+          <details><summary>${t("faq.q7")}</summary><p>${t("faq.a7")}</p></details>
           <details><summary>${t("faq.q2")}</summary><p>${t("faq.a2", { city: c, eta: L.lang === "en" ? eta.toLowerCase() : eta })}</p></details>
           <details><summary>${t("faq.q3")}</summary><p>${t("faq.a3", { fee: money(loc.fee), city: c, free: money(loc.freeAbove) })}</p></details>
           <details><summary>${t("faq.q4", { city: c })}</summary><p>${nat.enabled ? t("faq.a4on", { eta: natEta }) : t("faq.a4off")}</p></details>
@@ -416,7 +432,7 @@
             </div>
             <div class="pd__perks">
               <div>${I.truck} ${t("pd.perk1", { city: esc(city()), fee: money(loc.fee), free: money(loc.freeAbove) })}</div>
-              <div>${I.cash} ${t("pd.perk2")}</div>
+              <div>${I.wallet} ${t("pd.perk2")}</div>
               <div>${I.shield} ${t("pd.perk3")}</div>
             </div>
           </div>
@@ -484,9 +500,9 @@
           <div class="field"><label for="fNote">${t("co.note")}</label><input id="fNote" name="note" placeholder="${esc(t("co.notePh"))}"></div>
 
           <h3>${t("co.s3")}</h3>
+          <p class="pay-note">${I.wallet}<span>${t("pay.note")}</span></p>
           <div class="radio-cards">
-            <label class="radio-card"><input type="radio" name="pay" value="cod" checked><div><b>${t("pay.cod")}</b><small>${t("pay.codSub")}</small></div></label>
-            <label class="radio-card"><input type="radio" name="pay" value="online"><div><b>${t("pay.online")}</b><small>${t("pay.onlineSub")}</small></div></label>
+            ${PAY_METHODS.map((k, i) => `<label class="radio-card radio-card--pay"><input type="radio" name="pay" value="${k}" ${i ? "" : "checked"}><div><b>${t("pay." + k)}</b>${payDetailsHTML(k)}</div></label>`).join("")}
           </div>
 
           <label class="check" id="ageField"><input type="checkbox" id="fAge" required><span>${t("co.age", { age: S.minAge })}</span></label>
@@ -553,7 +569,7 @@
     const now = new Date();
     const id = "TS-" + now.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
     const order = {
-      id, date: now.toISOString(), status: "sent", lang: L.lang,
+      id, date: now.toISOString(), status: "awaiting", lang: L.lang,
       customer: { name: val("name"), phone, city: val("city"), area: val("area"), address: val("address") },
       note: val("note"), pay: f.elements.pay.value, mode,
       items: lines().map((l) => ({ id: l.id, name: l.p.name, opt: l.opt, qty: l.qty, price: optPrice(l.p, l.opt) })),
@@ -565,7 +581,7 @@
     const url = waLink(orderMessage(order));
     // Optional: also record the order in a Google Sheet (see README)
     if (S.orderWebhook) {
-      try { fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...order, pay: order.pay === "cod" ? "Cash on Delivery" : "Easypaisa / JazzCash / Bank" }) }); } catch { /* ignore */ }
+      try { fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...order, pay: ({ easypaisa: "Easypaisa", jazzcash: "JazzCash", bank: "Bank transfer" }[order.pay] || order.pay) + " (advance)" }) }); } catch { /* ignore */ }
     }
     cart = []; saveCart();
     window.open(url, "_blank");
@@ -582,11 +598,11 @@
     out.push(t("msg.title", { name: shopName() }), `${t("msg.no")}: ${o.id}`, "");
     o.items.forEach((it, i) => out.push(`${i + 1}. ${it.name}${it.opt ? " (" + L.opt(it.opt) + ")" : ""} × ${it.qty} = ${money(it.price * it.qty)}`));
     out.push("", `${t("totals.subtotal")}: ${money(o.subtotal)}`, `${t("totals.delivery")}: ${o.delivery ? money(o.delivery) : t("free")}`,
-      `*${t("totals.total")}: ${money(o.total)}*`, `${t("msg.payment")}: ${payLabel(o.pay)}`, "");
+      `*${t("totals.total")}: ${money(o.total)}*`, `${t("msg.payment")}: ${payLabel(o.pay)} (${t("msg.advance")})`, "");
     const sep = L.lang === "ur" ? "، " : ", ";
     out.push(`👤 ${o.customer.name}`, `📞 ${o.customer.phone}`, `📍 ${[o.customer.address, o.customer.area, cityLabel(o.customer.city)].join(sep)}`);
     if (o.note) out.push(`📝 ${o.note}`);
-    out.push("", t("msg.age", { age: S.minAge }));
+    out.push("", t("msg.screenshot"), t("msg.age", { age: S.minAge }));
     return out.join("\n");
   }
 
@@ -598,12 +614,20 @@
         <div class="success__icon">${I.check}</div>
         <h1 style="font-size:2.3rem">${t("ok.thanks", { first: esc(o.customer.name.split(" ")[0]) })}</h1>
         <p class="muted">${t("ok.text", { id: esc(o.id) })}</p>
-        <div class="panel" style="text-align:start;margin:26px 0">
+        <div class="panel paybox">
+          <h3 class="serif">${t("ok.payTitle")}</h3>
+          <div class="paybox__amt"><span class="muted">${t("ok.amount")}</span><b class="price">${money(o.total)}</b></div>
+          <div class="paybox__method"><b>${esc(payLabel(o.pay))}</b>${payDetailsHTML(o.pay)}</div>
+          <p class="small">${t("ok.ref", { id: `<span class="ltr">${esc(o.id)}</span>` })}</p>
+          <p class="small muted">${t("ok.after")}</p>
+          <a class="btn btn--wa btn--block" target="_blank" rel="noopener" href="${waLink(t("ok.shotMsg", { id: o.id, amt: money(o.total) }))}">${I.wa} ${t("ok.shot")}</a>
+        </div>
+        <div class="panel" style="text-align:start;margin:0 0 26px">
           ${o.items.map((it) => `<div class="totals"><div><span>${esc(it.name)}${it.opt ? ` <span class="muted">(${esc(L.opt(it.opt))})</span>` : ""} × ${it.qty}</span><span>${money(it.price * it.qty)}</span></div></div>`).join("")}
           <div class="totals" style="margin-top:10px"><div><span class="muted">${t("totals.delivery")}</span><span>${o.delivery ? money(o.delivery) : t("free")}</span></div><div class="grand"><span>${t("ok.totalPay", { pay: esc(payLabel(o.pay)) })}</span><span>${money(o.total)}</span></div></div>
         </div>
         <div class="hero__cta" style="justify-content:center">
-          <a class="btn btn--wa" target="_blank" rel="noopener" href="${waLink(orderMessage(o))}">${I.wa} ${t("ok.resend")}</a>
+          <a class="btn btn--ghost" target="_blank" rel="noopener" href="${waLink(orderMessage(o))}">${I.wa} ${t("ok.resend")}</a>
           <a class="btn btn--ghost" href="#/shop">${t("ok.continue")}</a>
         </div>
         <p class="small muted">${t("ok.call")} <a class="gold ltr" href="${telLink()}">${esc(S.phone)}</a></p>
@@ -697,9 +721,14 @@
 
   /* ---------- Global events ---------- */
   document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-add],[data-qty],[data-remove],[data-open-cart],[data-close-drawer],[data-install],[data-reorder],[data-lang]");
+    const el = e.target.closest("[data-add],[data-qty],[data-remove],[data-open-cart],[data-close-drawer],[data-install],[data-reorder],[data-lang],[data-copy]");
     if (!el) return;
-    if (el.dataset.add) { e.preventDefault(); addToCart(el.dataset.add); }
+    if (el.dataset.copy) {
+      e.preventDefault();
+      const done = () => toast(t("copied") + ": <b>" + esc(el.dataset.copy) + "</b>");
+      if (navigator.clipboard) navigator.clipboard.writeText(el.dataset.copy).then(done, done); else done();
+    }
+    else if (el.dataset.add) { e.preventDefault(); addToCart(el.dataset.add); }
     else if (el.dataset.qty) { const l = cart.find((x) => x.key === el.dataset.qty); if (l) setQty(l.key, l.qty + Number(el.dataset.d)); }
     else if (el.dataset.remove) { setQty(el.dataset.remove, 0); }
     else if (el.hasAttribute("data-open-cart")) { if (innerWidth > 880) { e.preventDefault(); $("#toast").classList.remove("show"); openDrawer(); } }
